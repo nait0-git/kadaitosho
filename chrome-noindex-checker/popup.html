@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>Noindexチェッカー</title>
+<style>
+  body {
+    font-family: -apple-system, "Segoe UI", "Hiragino Sans", Meiryo, sans-serif;
+    width: 460px;
+    padding: 12px;
+    margin: 0;
+  }
+  h1 {
+    font-size: 15px;
+    margin: 0 0 10px;
+  }
+  .field {
+    margin-bottom: 8px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: #444;
+    margin-bottom: 2px;
+  }
+  .field input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    font-size: 13px;
+  }
+  .field-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .field-row .field {
+    flex: 1;
+    margin-bottom: 0;
+  }
+  .field-row input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+  }
+  button {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  #status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #555;
+    min-height: 16px;
+    word-break: break-all;
+  }
+  #summary {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  #resultsWrapper {
+    margin-top: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  th, td {
+    border-bottom: 1px solid #eee;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: #fafafa;
+  }
+  td a {
+    word-break: break-all;
+  }
+  tr.row-noindex {
+    background: #ffecec;
+  }
+  tr.row-error {
+    background: #fff8e1;
+  }
+</style>
+</head>
+<body>
+  <h1>Noindexチェッカー</h1>
+  <div class="field">
+    <label for="urlInput">チェックするURL（TOPページ）</label>
+    <input type="text" id="urlInput" placeholder="https://example.com/" />
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="depthInput">巡回の深さ（階層）</label>
+      <input type="number" id="depthInput" value="3" min="0" max="10" />
+    </div>
+    <div class="field">
+      <label for="maxPagesInput">最大チェックページ数</label>
+      <input type="number" id="maxPagesInput" value="50" min="1" max="300" />
+    </div>
+  </div>
+  <button id="startBtn">チェック開始</button>
+  <div id="status"></div>
+  <div id="summary"></div>
+  <div id="resultsWrapper">
+    <table id="resultsTable">
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>深さ</th>
+          <th>判定</th>
+          <th>詳細</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Noindexチェッカー",
+  "version": "1.0.0",
+  "description": "指定したURLと同一ドメイン内の下層ページを巡回し、noindex指定の有無をチェックします。",
+  "permissions": ["offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Noindexチェッカー"
+  }
+}
